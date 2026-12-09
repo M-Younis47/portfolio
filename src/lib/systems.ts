@@ -43,9 +43,12 @@ export const SYSTEMS: Record<string, System> = {
     ],
   },
   lukaki: {
-    screens: [{ name: "Storefront", tech: "Next.js, Redux, Tailwind" }],
+    screens: [
+      { name: "Storefront", tech: "Next.js, Redux, Tailwind" },
+      { name: "Admin dashboard", tech: "Next.js" },
+    ],
     server: [
-      { name: "Customer API", tech: "Express, Node.js" },
+      { name: "Store API", tech: "Express, Node.js" },
       { name: "Live updates", tech: "Socket.IO" },
     ],
     services: [
