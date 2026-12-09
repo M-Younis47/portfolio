@@ -1,14 +1,12 @@
 /**
- * The client projects, taken from the owner's CV and checked against each project's code in D:\Projects\Work Projects
- * (read only, never changed). SocialSpin and Survey are left out by the owner's decision.
- * Never add a metric, a client quote or a result the owner hasn't given.
+ * The client projects shown on the site. Every fact comes from the work itself: no invented metrics, quotes or results.
  */
 
 export type Tint = "blue" | "green" | "orange" | "yellow" | "violet" | "teal" | "rose";
 
 export type Project = {
   slug: string;
-  /** Always "Lukaki", never "Lukaki (now Lotus)" (the owner's call). */
+  /** The display name. */
   name: string;
   /** The client's industry. */
   kind: string;
@@ -23,7 +21,7 @@ export type Project = {
   highlights: [string, string, string];
   /** The project page: what the client needed. */
   brief: string;
-  /** The project page: everything the owner built. */
+  /** The project page: everything I built. */
   built: string[];
   stack: string[];
   tint: Tint;
@@ -200,7 +198,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** The four shown as wide rows on the home page, in the owner's order. */
+/** The four shown as wide rows on the home page, in this order. */
 export const FEATURED = ["game-of-silks", "geniuschatbot", "lukaki", "easi-power-box"];
 
 export const featuredProjects = FEATURED.map((slug) => PROJECTS.find((p) => p.slug === slug)!);

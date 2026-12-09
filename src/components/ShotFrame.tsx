@@ -3,7 +3,7 @@ import type { Project } from "@/lib/projects";
 import { SystemDiagram } from "./SystemDiagram";
 
 /**
- * A project's picture on its tinted panel (the work rows from direction B). A screenshot when one exists
+ * A project's picture on its tinted panel (the work rows). A screenshot when one exists
  * (public/work/<slug>/, listed in src/lib/projects.ts); otherwise the project's system diagram, drawn from its code.
  */
 export function ShotFrame({ project, index = 0, priority = false }: { project: Project; index?: number; priority?: boolean }) {

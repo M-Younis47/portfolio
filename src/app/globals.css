@@ -1,11 +1,3 @@
-/* Hallmark · shape: custom, the owner's mix on the design canvas (2026-12-08): hero and ending from I, "What I build" from A, work rows from B · genre: atmospheric · theme: custom (night and day, one beam blue) · job: hire
- * hero: Stage, the headline centred over the beams, the project names under it · nav: floating bar · footer: columns · imagery: the work's own screenshots on tinted panels, framed stand-ins until they're captured (src/lib/projects.ts, shots) · signature: the blue beams that open and close the page
- * axes: night-and-day/grotesk-sans/cool · posture: confident · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the work rows show stand-ins until the owner's screenshots land */
-/* Hallmark · waive 81 · the .beam spans are the page's signature graphic, drawn in CSS on purpose, not empty picture slots · the work's pictures are the screenshot panels */
-/* Hallmark · waive 44c · hero: Stage, the headline block ends near y 400 at 1440x900 and the beams and the project names fill the rest of the first screen · the beams are the hero's picture, so the copy stays the headline, one line and the actions */
-/* Hallmark · dismissed 23 · the beams are the declared signature (posture: confident); the accent stays a stroke of light, faded into the night */
-/* Hallmark · dismissed F4 · .btn-ghost is the quiet variant: a night fill one step off the ground with an edge, not a second primary */
 /* Site-wide styles: the menu bar, buttons, beams, panels, the ending and the footer. Page styles sit beside their pages. */
 html, body { overflow-x: clip; }
 

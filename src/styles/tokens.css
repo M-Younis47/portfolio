@@ -1,6 +1,6 @@
-/* Hallmark tokens: a custom look the owner put together on the design canvas (2026-12-08): the hero and the ending
- * from direction I (night, blue beams), "What I build" from A, the work rows from B. Every colour, face, size and space
- * on the site comes from here. The faces are loaded by next/font in src/app/layout.tsx (--font-inter, --font-mono). */
+/* Design tokens: every colour, face, size and space on the site comes from here. Night sections (hero, stack, ending,
+ * footer) and day sections (services, work, experience, process, FAQ) share one accent, the beams' blue.
+ * The faces are loaded by next/font in src/app/layout.tsx (--font-inter, --font-jetbrains). */
 :root {
   color-scheme: light;
 

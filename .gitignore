@@ -18,13 +18,6 @@ npm-debug.log*
 # env files
 .env*
 
-# Hallmark's render screenshots and run data
-/.hallmark/
-
-# Private working notes: kept on the owner's PC, never published
-CLAUDE.md
-/content/
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts

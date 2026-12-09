@@ -2,8 +2,8 @@ import { emailHref, linkedInHref, startProjectHref } from "@/lib/site";
 import { Beams } from "./Beams";
 
 /**
- * The ending from direction I: the beams come back, smaller, behind one call. It speaks to both audiences, clients
- * with a project and employers with a role (the owner's call, 2026-12-09).
+ * The ending: the beams come back, smaller, behind one call. It speaks to both audiences, clients with a project and
+ * employers with a role.
  */
 export function Closing() {
   return (

@@ -17,7 +17,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      {/* Hero, from direction I */}
+      {/* Hero */}
       <section className="hero night" aria-labelledby="hero-title">
         <Beams variant="hero" />
         <SiteNav />
@@ -47,7 +47,7 @@ export default function Home() {
       </section>
 
       <main id="main">
-        {/* What I build, from direction A */}
+        {/* What I build */}
         <section id="services" className="day day-tint section" aria-labelledby="services-title">
           <div className="container">
             <div className="section-head">
@@ -78,7 +78,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Recent work, from direction B */}
+        {/* Recent work */}
         <section id="work" className="day section" aria-labelledby="work-title">
           <div className="container">
             <div className="section-head">
@@ -130,7 +130,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience, for employers as well as clients (2026-12-09) */}
+        {/* Experience, for employers as well as clients */}
         <section id="experience" className="day day-tint section" aria-labelledby="experience-title">
           <div className="container">
             <div className="section-head">
@@ -183,7 +183,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stack, from direction A */}
+        {/* Stack */}
         <section className="night section" aria-labelledby="stack-title">
           <div className="container">
             <h2 id="stack-title" className="h2">
@@ -198,7 +198,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Process, from direction A */}
+        {/* Process */}
         <section id="process" className="day day-tint section" aria-labelledby="process-title">
           <div className="container">
             <h2 id="process-title" className="h2">
@@ -217,7 +217,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Questions, from direction A, with answers */}
+        {/* Questions */}
         <section className="day section" aria-labelledby="faq-title">
           <div className="container faq">
             <div className="faq-head">

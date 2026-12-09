@@ -1,8 +1,3 @@
-/* Hallmark · shape: case study, one per project · genre: atmospheric · theme: custom (the site's night and day, one beam blue) · job: hire
- * hero: the project's name and facts on the night ground, the ending's two beams behind · nav: floating bar · footer: columns · imagery: the project's screenshot on its tinted panel, a framed stand-in until captured · signature: the blue beams, shared with the home page
- * axes: night-and-day/grotesk-sans/cool · posture: confident · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a stand-in fills the screenshot panel until the owner's screenshots land */
-/* Hallmark · waive 44c · hero: the name, summary and facts end near y 640 at 1440x900 and the screenshot panel starts right below · the panel is the page's picture, set as its own section so the hero holds only the name and the facts */
 /* A project page. Site-wide pieces (menu bar, buttons, beams, panels, ending, footer) are in globals.css. */
 
 .work-hero { position: relative; overflow: hidden; padding: var(--space-md) 0 var(--space-3xl); }

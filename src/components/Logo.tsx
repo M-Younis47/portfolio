@@ -1,5 +1,5 @@
 /**
- * The owner's mark, shared with thedevdesk.si: </> resting on a desk line. Here the tile is the accent blue and the
+ * The mark, shared with thedevdesk.si: </> resting on a desk line. Here the tile is the accent blue and the
  * marks are white, so it reads on the night ground. Colours come from tokens (site.css, .mark-*).
  */
 export function LogoMark() {

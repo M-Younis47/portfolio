@@ -4,7 +4,7 @@ import { emailHref, profileLinks, SITE } from "@/lib/site";
 
 const SERVICE_LINKS = ["Web apps and SaaS", "MVPs", "Websites", "Online stores"];
 
-/** The footer from direction A: who, then work, services and contact in columns. */
+/** The footer: who, then work, services and contact in columns. */
 export function SiteFooter() {
   return (
     <footer className="foot">

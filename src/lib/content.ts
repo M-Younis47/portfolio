@@ -1,6 +1,6 @@
 /**
- * The home page's words that aren't projects. Services are what a client can hire the owner for, which is wider than
- * the past projects (the owner's rule, 2026-12-08): never derive them from the projects.
+ * The home page's words that aren't projects. Services are what a client can hire me for, which is wider than the past
+ * projects, so they're written in a client's terms, not derived from the projects.
  */
 
 export type ServiceIcon = "app" | "rocket" | "globe" | "bag" | "link" | "wrench";
@@ -26,7 +26,7 @@ export const STEPS = [
   { title: "Launch and support", text: "Go live, then fixes and new features as the product grows." },
 ];
 
-/** For employers as well as clients (the owner wants both, 2026-12-09). From the CV. */
+/** For employers as well as clients. */
 export const EXPERIENCE = [
   {
     when: "March 2025 to now",

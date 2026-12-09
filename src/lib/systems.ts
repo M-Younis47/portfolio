@@ -1,7 +1,7 @@
 /**
  * Each project's system, drawn as a diagram in place of screenshots (none exist, and the products aren't live).
- * Read from the real code in D:\Projects\Work Projects (package.json files, folder structure) and the owner's CV,
- * 2026-12-09. Only the parts the owner worked on and what they talk to; never a part that isn't in the code.
+ * Read from each project's real code (dependencies and structure). Only the parts I worked on and what they talk to;
+ * never a part that isn't in the code.
  */
 
 export type SystemNode = { name: string; tech: string };

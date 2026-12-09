@@ -1,4 +1,4 @@
-/** Who the site is for and how to reach the owner. Change contact details here only: every page reads them. */
+/** Who the site is for and how to reach me. Change contact details here only: every page reads them. */
 export const SITE = {
   name: "Muhammad Younis",
   fullName: "Muhammad Younis Nazeer",
@@ -6,13 +6,12 @@ export const SITE = {
   url: "https://portfolio.thedevdesk.si",
   description:
     "Full-stack developer building web apps, MVPs, websites and online stores end to end, in Next.js and Node.js. Open to freelance projects and full-time remote roles.",
-  /** Who the site speaks to: clients and employers (the owner's call, 2026-12-09). */
+  /** Who the site speaks to: clients and employers. */
   availability: "Open to freelance projects and full-time remote roles.",
-  /** OWNER TO-DO: create this inbox, or change it to the address clients should write to. */
   email: "hello@thedevdesk.si",
   /** Pakistan, remote. Shown in the footer and the FAQ. */
   location: "Pakistan, working remotely",
-  /** The owner's Android apps, on the sister site. */
+  /** My Android apps, on the sister site. */
   appsSite: "https://thedevdesk.si",
   /** Links with an empty href are not shown. */
   profiles: [

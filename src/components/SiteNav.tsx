@@ -10,7 +10,7 @@ const MENU = [
 ];
 
 /**
- * The floating menu bar from direction I: the logo on the left, the sections and one button on the right.
+ * The floating menu bar: the logo on the left, the sections and one button on the right.
  * "Hire me" fits both audiences, clients and employers.
  */
 export function SiteNav() {

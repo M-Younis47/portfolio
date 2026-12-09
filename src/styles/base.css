@@ -1,4 +1,4 @@
-/* Hallmark base: the rules every page shares (the Floor's decisions). Page styles live beside their pages. */
+/* Base rules every page shares. Page styles live beside their pages. */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html, body { overflow-x: clip; }
