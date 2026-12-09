@@ -2,7 +2,7 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html, body { overflow-x: clip; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-space) + var(--space-md)); scrollbar-color: var(--color-on-night-dim) var(--color-night); }
+  html { scroll-behavior: smooth; scroll-padding-top: 0; scrollbar-color: var(--color-on-night-dim) var(--color-night); }
   body { margin: 0; background: var(--color-night); color: var(--color-on-night); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
   :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
