@@ -222,13 +222,15 @@ export default function Home() {
                     <h3 className="job-role">{job.role}</h3>
                     <p className="job-where">{job.where}</p>
                   </div>
-                  <ul className="job-projects" aria-label="Projects">
-                    {job.projects.map((slug) => (
-                      <li key={slug}>
-                        <Link href={`/work/${slug}/`}>{getProject(slug)!.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
+                  {job.projects.length ? (
+                    <ul className="job-projects" aria-label="Projects">
+                      {job.projects.map((slug) => (
+                        <li key={slug}>
+                          <Link href={`/work/${slug}/`}>{getProject(slug)!.name}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ol>

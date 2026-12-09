@@ -48,7 +48,7 @@ export const SYSTEMS: Record<string, System> = {
       { name: "Admin dashboard", tech: "Next.js" },
     ],
     server: [
-      { name: "Store API", tech: "Express, Node.js" },
+      { name: "Customer API", tech: "Express, Node.js" },
       { name: "Live updates", tech: "Socket.IO" },
     ],
     services: [

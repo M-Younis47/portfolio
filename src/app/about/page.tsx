@@ -93,13 +93,15 @@ export default function AboutPage() {
                     <h3 className="tl-role">{job.role}</h3>
                     <p className="tl-where">{job.where}</p>
                     <p className="tl-text">{job.text}</p>
-                    <ul className="tl-links" aria-label="Projects">
-                      {job.projects.map((slug) => (
-                        <li key={slug}>
-                          <Link href={`/work/${slug}/`}>{getProject(slug)!.name}</Link>
-                        </li>
-                      ))}
-                    </ul>
+                    {job.projects.length ? (
+                      <ul className="tl-links" aria-label="Projects">
+                        {job.projects.map((slug) => (
+                          <li key={slug}>
+                            <Link href={`/work/${slug}/`}>{getProject(slug)!.name}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </li>
               ))}
