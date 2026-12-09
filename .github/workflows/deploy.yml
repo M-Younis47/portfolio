@@ -1,0 +1,84 @@
+# Puts the site live on every push to main: GitHub builds the static export, uploads it to the
+# server next to the live copy, then swaps it in. The previous version stays as /srv/<user>/old,
+# for a quick rollback. The server only serves files; nothing is built there.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   DEPLOY_HOST         the server's IP address
+#   DEPLOY_KNOWN_HOSTS  the server's host key line, so the upload goes only to the real server
+#   DEPLOY_SSH_KEY      the private key whose public half is in the site user's authorized_keys
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one, never cuts it off.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SITE_USER: portfolio
+  SITE_URL: https://portfolio.thedevdesk.si/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+          test -f out/index.html
+
+      - name: SSH key
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "::error::Add the three secrets first: DEPLOY_HOST, DEPLOY_KNOWN_HOSTS and DEPLOY_SSH_KEY."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          # Pasted on Windows, a secret can carry \r line ends and stray spaces: drop them.
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' | sed 's/[[:space:]]*$//' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null; then
+            echo "::error::DEPLOY_SSH_KEY isn't a whole private key. Paste it again, the BEGIN and END lines included."
+            exit 1
+          fi
+          echo "Key in DEPLOY_SSH_KEY: $(ssh-keygen -lf ~/.ssh/id_ed25519)"
+          if ! grep -q "^$(echo "$DEPLOY_HOST" | tr -d '\r ' | sed 's/\./\\./g') ssh-ed25519 " ~/.ssh/known_hosts; then
+            echo "::error::DEPLOY_KNOWN_HOSTS should be one line starting with the server's IP and ssh-ed25519."
+            exit 1
+          fi
+          echo "SERVER=$SITE_USER@$(echo "$DEPLOY_HOST" | tr -d '\r ')" >> "$GITHUB_ENV"
+
+      - name: Upload and switch over
+        run: |
+          # The login alone first, so a refused key says so plainly.
+          if ! ssh -o BatchMode=yes "$SERVER" true; then
+            echo "::error::The server refused GitHub's key. As $SITE_USER, 'ssh-keygen -lf ~/.ssh/authorized_keys' should list the fingerprint printed in the step above."
+            exit 1
+          fi
+          ssh "$SERVER" "rm -rf /srv/$SITE_USER/upload"
+          scp -rq out "$SERVER:/srv/$SITE_USER/upload"
+          ssh "$SERVER" "cd /srv/$SITE_USER && rm -rf old && (mv site old 2>/dev/null; true) && mv upload site && test -f site/index.html"
+
+      - name: Check the live site
+        run: |
+          sleep 2
+          curl -fsS -o /dev/null -w "$SITE_URL answered %{http_code}\n" "$SITE_URL"
