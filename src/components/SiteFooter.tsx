@@ -1,8 +1,7 @@
 import Link from "next/link";
+import { SERVICES } from "@/lib/content";
 import { featuredProjects } from "@/lib/projects";
-import { emailHref, profileLinks, SITE } from "@/lib/site";
-
-const SERVICE_LINKS = ["Web apps and SaaS", "MVPs", "Websites", "Online stores"];
+import { contactHref, emailHref, profileLinks, SITE } from "@/lib/site";
 
 /** The footer: who, then work, services and contact in columns. */
 export function SiteFooter() {
@@ -12,6 +11,9 @@ export function SiteFooter() {
         <div className="foot-about">
           <span className="foot-name">{SITE.name}</span>
           <p>Full-stack developer in Pakistan, working remotely. {SITE.availability}</p>
+          <Link className="foot-more" href="/about/">
+            About me
+          </Link>
         </div>
         <nav className="foot-col" aria-label="Work">
           <span className="foot-head">Work</span>
@@ -23,14 +25,15 @@ export function SiteFooter() {
         </nav>
         <nav className="foot-col" aria-label="Services">
           <span className="foot-head">Services</span>
-          {SERVICE_LINKS.map((label) => (
-            <Link key={label} href="/#services">
-              {label}
+          {SERVICES.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}/`}>
+              {s.short}
             </Link>
           ))}
         </nav>
         <nav className="foot-col" aria-label="Contact">
           <span className="foot-head">Contact</span>
+          <Link href={contactHref}>Start a project</Link>
           <a href={emailHref}>Email</a>
           {profileLinks.map((p) => (
             <a key={p.label} href={p.href} target="_blank" rel="noopener">

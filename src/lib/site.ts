@@ -20,15 +20,13 @@ export const SITE = {
   ],
 } as const;
 
-/** A prefilled email to start a project. */
-export const startProjectHref = `mailto:${SITE.email}?subject=${encodeURIComponent("A new project")}&body=${encodeURIComponent(
-  "Hi Younis,\n\nWhat I'm building:\n\nWhen I need it:\n\nAnything else:\n",
-)}`;
+/** The contact form. Every "Start a project" button leads here. */
+export const contactHref = "/contact/";
+
+/** The contact form with "A full-time or contract role" already picked, for employers. */
+export const hireHref = "/contact/?for=role";
 
 export const emailHref = `mailto:${SITE.email}`;
-
-/** A plain hello, for employers and anyone not starting a project. */
-export const hireHref = `mailto:${SITE.email}?subject=${encodeURIComponent("Hello Younis")}`;
 
 const profiles: readonly { label: string; href: string }[] = SITE.profiles;
 

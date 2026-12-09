@@ -1,12 +1,6 @@
 /* A project page. Site-wide pieces (menu bar, buttons, beams, panels, ending, footer) are in globals.css. */
 
-.work-hero { position: relative; overflow: hidden; padding: var(--space-md) 0 var(--space-3xl); }
-.work-hero-body { position: relative; padding-top: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
-.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-xs); color: var(--color-on-night-muted); font-size: var(--text-sm); }
-.back:hover { color: var(--color-on-night); }
-.tag-night { background: color-mix(in oklab, var(--color-accent) 22%, var(--color-night)); color: var(--color-accent-light); }
-.work-title { font-size: var(--text-display); line-height: 1; letter-spacing: var(--tracking-display); max-width: 14ch; }
-.work-summary { max-width: 560px; font-size: var(--text-lg); line-height: 1.55; color: var(--color-on-night-2); }
+/* The hero is PageHero (globals.css); these are the project's facts inside it. */
 .facts { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-2xl); margin: var(--space-lg) 0 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-night-line); }
 .facts dt { font-size: var(--text-sm); color: var(--color-on-night-dim); }
 .facts dd { margin: 4px 0 0; font-size: var(--text-md); font-weight: 600; }
@@ -22,8 +16,6 @@
 .work-built li { font-size: var(--text-body); max-width: 62ch; }
 .work-side { flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: var(--radius-card); background: var(--color-tint); }
 .work-side-title { font-size: var(--text-lg); letter-spacing: -0.02em; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
-.chips li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink); }
 .work-more-shots { display: grid; gap: var(--space-xl); margin-top: var(--space-3xl); }
 
 .next { padding-block: var(--space-3xl); }

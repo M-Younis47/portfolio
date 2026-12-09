@@ -1,4 +1,5 @@
-import { emailHref, linkedInHref, startProjectHref } from "@/lib/site";
+import Link from "next/link";
+import { contactHref, emailHref, linkedInHref } from "@/lib/site";
 import { Beams } from "./Beams";
 
 /**
@@ -15,9 +16,9 @@ export function Closing() {
         </h2>
         <p className="closing-text">A project to build, or a role to fill? Tell me about it and I&apos;ll reply with honest advice.</p>
         <div className="actions actions-center">
-          <a className="btn btn-light" href={startProjectHref}>
+          <Link className="btn btn-light" href={contactHref}>
             Start a project
-          </a>
+          </Link>
           <a className="btn btn-ghost" href={emailHref}>
             Email me
           </a>

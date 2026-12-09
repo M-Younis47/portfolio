@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Beams } from "@/components/Beams";
 import { Closing } from "@/components/Closing";
 import { Check } from "@/components/Icons";
+import { PageHero } from "@/components/PageHero";
 import { ShotFrame } from "@/components/ShotFrame";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteNav } from "@/components/SiteNav";
 import { getProject, PROJECTS } from "@/lib/projects";
 import "./work.css";
 
@@ -43,19 +42,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         Skip to content
       </a>
 
-      <section className="work-hero night" aria-labelledby="work-title">
-        <Beams variant="end" />
-        <SiteNav />
-        <div className="container work-hero-body">
-          <Link className="back" href="/#work">
-            All work
-          </Link>
-          <span className="tag tag-night">{project.kind}</span>
-          <h1 id="work-title" className="work-title">
-            {project.name}
-          </h1>
-          <p className="work-summary">{project.summary}</p>
-          <dl className="facts">
+      <PageHero
+        id="work-title"
+        title={project.name}
+        summary={project.summary}
+        tag={project.kind}
+        back={{ href: "/#work", label: "All work" }}
+      >
+        <dl className="facts">
             <div>
               <dt>Role</dt>
               <dd>{project.role}</dd>
@@ -69,8 +63,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <dd>{project.where}</dd>
             </div>
           </dl>
-        </div>
-      </section>
+      </PageHero>
 
       <main id="main">
         <section className="day work-shot" aria-label={`${project.name} screenshot`}>

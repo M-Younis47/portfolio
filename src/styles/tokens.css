@@ -67,6 +67,7 @@
   --radius-panel: 28px;
   --radius-pill: 999px;
   --shadow-frame: 0 30px 60px -36px oklch(30% 0.06 265 / 0.45);
+  --shadow-nav: 0 12px 32px -18px oklch(10% 0.02 265 / 0.6);
 
   /* Space */
   --space-2xs: 4px;
@@ -83,6 +84,8 @@
   --container: 1200px;
   --gutter: clamp(20px, 3vw, 40px);
   --nav-h: 64px;
+  /* The fixed menu bar's height plus its gap from the top: the room every hero leaves above its content */
+  --nav-space: calc(var(--space-md) + var(--nav-h));
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

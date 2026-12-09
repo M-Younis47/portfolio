@@ -11,12 +11,13 @@ html, body { overflow-x: clip; }
 .btn-line { border: 1px solid var(--color-rule-2); color: var(--color-ink); }
 .btn-line:hover { border-color: var(--color-ink-2); }
 .btn:active { transform: translateY(1px); }
+.btn:disabled, input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .actions-center { justify-content: center; }
 
-/* The floating menu bar */
-.nav-wrap { position: relative; z-index: 2; }
-.nav { min-height: var(--nav-h); padding: 0 12px 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); border-radius: 16px; border: 1px solid var(--color-night-line); background: color-mix(in oklab, var(--color-night-2) 90%, transparent); }
+/* The floating menu bar, fixed to the top of the window on every page. Heroes leave room for it (--nav-space). */
+.nav-wrap { position: fixed; top: var(--space-md); left: 0; right: 0; z-index: 20; }
+.nav { min-height: var(--nav-h); padding: 0 12px 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); border-radius: 16px; border: 1px solid var(--color-night-line); background: color-mix(in oklab, var(--color-night-2) 86%, transparent); backdrop-filter: blur(14px); box-shadow: var(--shadow-nav); }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; color: var(--color-on-night); text-decoration: none; font-weight: 600; font-size: var(--text-md); }
 .mark { width: 26px; height: 26px; flex: none; }
 .mark-tile { fill: var(--color-accent); }
@@ -63,6 +64,54 @@ html, body { overflow-x: clip; }
 .h2 { font-size: var(--text-section); max-width: 18ch; }
 .lead { margin-top: 20px; max-width: 600px; font-size: var(--text-lg); line-height: 1.6; color: var(--color-ink-2); }
 .night .lead { color: var(--color-on-night-muted); }
+
+/* The night band that opens every page but the home page (PageHero) */
+.page-hero { position: relative; overflow: hidden; padding: var(--nav-space) 0 var(--space-3xl); }
+.page-hero-body { position: relative; padding-top: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-xs); color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.back:hover { color: var(--color-on-night); }
+.tag.tag-night { background: color-mix(in oklab, var(--color-accent) 22%, var(--color-night)); color: var(--color-accent-light); }
+.page-title { font-size: var(--text-display); line-height: 1; letter-spacing: var(--tracking-display); max-width: 16ch; }
+.page-summary { max-width: 580px; font-size: var(--text-lg); line-height: 1.55; color: var(--color-on-night-2); }
+@media (max-width: 48rem) { .page-hero-body { padding-top: 64px; } }
+
+/* Cards in a row: the process steps, a service's approach, how pricing works */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; margin-top: 56px; }
+.step { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); border: 1px solid var(--color-rule); }
+.step-n { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent-text); }
+.step-title { font-size: var(--text-xl); }
+.step-text { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); }
+
+/* Questions, folded */
+.faq { display: flex; flex-wrap: wrap; gap: var(--space-2xl); }
+.faq-head { flex: 1 1 300px; min-width: 0; }
+.faq-ask { margin-top: 20px; font-size: var(--text-md); color: var(--color-ink-2); }
+.faq-ask a { color: var(--color-ink); font-weight: 600; }
+.faq-list { flex: 2 1 520px; min-width: 0; border-top: 1px solid var(--color-rule-2); }
+.qa { border-bottom: 1px solid var(--color-rule-2); }
+.qa-q { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 84px; padding: var(--space-md) 0; font-size: var(--text-lg); cursor: pointer; list-style: none; }
+.qa-q::-webkit-details-marker { display: none; }
+.qa-plus { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); border: 1px solid var(--color-rule-2); display: flex; align-items: center; justify-content: center; transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.plus-glyph { stroke: var(--color-ink); stroke-width: 1.6; }
+.qa-q:hover .qa-plus { border-color: var(--color-ink-2); }
+.qa[open] .qa-plus { transform: rotate(45deg); }
+.qa-a { padding: 0 64px var(--space-lg) 0; font-size: var(--text-md); line-height: 1.65; color: var(--color-ink-2); max-width: 62ch; }
+@media (max-width: 40rem) { .qa-a { padding-right: 0; } }
+
+/* Project cards: "More projects" on the home page, proof on the service pages */
+.more { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: var(--space-lg); }
+.more-card { height: 100%; display: flex; flex-direction: column; gap: var(--space-xs); padding: 28px; border-radius: var(--radius-card); background: var(--color-tint); border: 1px solid transparent; color: var(--color-ink); text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.more-card:hover { border-color: var(--color-rule-2); }
+.more-meta { font-size: var(--text-sm); color: var(--color-muted); }
+.more-name { font-size: 1.4375rem; font-weight: 700; letter-spacing: -0.02em; }
+.more-text { font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-2); }
+
+/* A service's icon (ServiceIcon), on its night tile */
+.svc-glyph { fill: none; stroke: var(--color-accent-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Chips: a stack or a skill group */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.chips li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink); }
 
 /* A project's screenshot on its tinted panel */
 .panel { border-radius: var(--radius-panel); padding: var(--space-2xl) var(--space-2xl) 0; overflow: hidden; }
@@ -120,6 +169,7 @@ html, body { overflow-x: clip; }
 .foot-grid { padding-top: var(--space-3xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
 .foot-about { display: flex; flex-direction: column; gap: var(--space-md); }
 .foot-about p { font-size: var(--text-md); line-height: 1.6; color: var(--color-on-night-muted); max-width: 46ch; }
+.foot-more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; color: var(--color-on-night); font-weight: 600; font-size: var(--text-md); }
 .foot-name { font-size: var(--text-lg); font-weight: 700; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .foot-col a { display: inline-flex; align-items: center; min-height: 36px; color: var(--color-on-night-muted); text-decoration: none; font-size: var(--text-md); transition: color var(--dur) var(--ease); }

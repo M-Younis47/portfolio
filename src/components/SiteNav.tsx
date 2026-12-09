@@ -1,17 +1,18 @@
 import Link from "next/link";
-import { hireHref, SITE } from "@/lib/site";
+import { contactHref, SITE } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
 const MENU = [
-  // With the leading slash, so they reach the home page's sections from a project page too.
+  // With the leading slash, so they reach the home page's sections from any other page too.
   { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Products", href: "/#products" },
+  { label: "About", href: "/about/" },
 ];
 
 /**
- * The floating menu bar: the logo on the left, the sections and one button on the right.
- * "Hire me" fits both audiences, clients and employers.
+ * The floating menu bar, fixed to the top of the window: the logo on the left, the sections and one button on the
+ * right. "Hire me" fits both audiences, clients and employers.
  */
 export function SiteNav() {
   return (
@@ -27,9 +28,9 @@ export function SiteNav() {
               {item.label}
             </Link>
           ))}
-          <a className="btn btn-light btn-sm" href={hireHref}>
+          <Link className="btn btn-light btn-sm" href={contactHref}>
             Hire me
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

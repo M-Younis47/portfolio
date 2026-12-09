@@ -5,12 +5,13 @@ import { Check, Plus, ServiceIcon } from "@/components/Icons";
 import { ShotFrame } from "@/components/ShotFrame";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
-import { EDUCATION, EXPERIENCE, FAQS, SERVICES, STACK, STEPS } from "@/lib/content";
+import { EXPERIENCE, FAQS, PRODUCTS, ROUTES, SERVICES, STACK, STEPS } from "@/lib/content";
 import { featuredProjects, getProject, moreProjects, PROJECTS, projectTag } from "@/lib/projects";
-import { hireHref, linkedInHref, SITE, startProjectHref } from "@/lib/site";
+import { contactHref, SITE } from "@/lib/site";
 import "./home.css";
 
 export default function Home() {
+  const { tapesnag, apps } = PRODUCTS;
   return (
     <>
       <a className="skip" href="#main">
@@ -27,9 +28,9 @@ export default function Home() {
           </h1>
           <p className="hero-text">Full-stack developer. Web apps, MVPs, websites and stores, from API to UI.</p>
           <div className="actions actions-center hero-actions">
-            <a className="btn btn-light" href={startProjectHref}>
+            <Link className="btn btn-light" href={contactHref}>
               Start a project
-            </a>
+            </Link>
             <Link className="btn btn-ghost" href="#work">
               See the work
             </Link>
@@ -47,6 +48,26 @@ export default function Home() {
       </section>
 
       <main id="main">
+        {/* What brings you here? */}
+        <section className="day routes-band" aria-labelledby="routes-title">
+          <div className="container">
+            <h2 id="routes-title" className="routes-title">
+              What brings you here?
+            </h2>
+            <ul className="routes">
+              {ROUTES.map((r) => (
+                <li key={r.title}>
+                  <Link className="route" href={r.href}>
+                    <span className="route-title">{r.title}</span>
+                    <span className="route-text">{r.text}</span>
+                    <span className="route-action">{r.action}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* What I build */}
         <section id="services" className="day day-tint section" aria-labelledby="services-title">
           <div className="container">
@@ -60,18 +81,21 @@ export default function Home() {
                   team.
                 </p>
               </div>
-              <a className="btn btn-line" href={startProjectHref}>
+              <Link className="btn btn-line" href={contactHref}>
                 Talk about your project
-              </a>
+              </Link>
             </div>
             <ul className="services">
               {SERVICES.map((s) => (
-                <li key={s.title} className="svc">
-                  <span className="svc-icon">
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                  <h3 className="svc-title">{s.title}</h3>
-                  <p className="svc-text">{s.text}</p>
+                <li key={s.slug}>
+                  <Link className="svc" href={`/services/${s.slug}/`}>
+                    <span className="svc-icon">
+                      <ServiceIcon name={s.icon} />
+                    </span>
+                    <h3 className="svc-title">{s.title}</h3>
+                    <p className="svc-text">{s.text}</p>
+                    <span className="svc-more">More about this</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -130,8 +154,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience, for employers as well as clients */}
-        <section id="experience" className="day day-tint section" aria-labelledby="experience-title">
+        {/* Products I run: my own work, live */}
+        <section id="products" className="day day-tint section" aria-labelledby="products-title">
+          <div className="container">
+            <h2 id="products-title" className="h2">
+              Products I run
+            </h2>
+            <p className="lead">My own products, built and kept running by me, on my own server.</p>
+            <div className="products">
+              <article className="product" aria-labelledby="product-tapesnag">
+                <div className="product-top">
+                  <h3 id="product-tapesnag" className="product-name">
+                    {tapesnag.name}
+                  </h3>
+                  <span className="product-live">{tapesnag.since}</span>
+                </div>
+                <p className="product-summary">{tapesnag.summary}</p>
+                <ul className="checks">
+                  {tapesnag.points.map((point) => (
+                    <li key={point}>
+                      <Check />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="product-stack" aria-label="Stack">
+                  {tapesnag.stack.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+                <div className="actions">
+                  <a className="btn btn-light" href={tapesnag.url} target="_blank" rel="noopener">
+                    Visit {tapesnag.label}
+                  </a>
+                </div>
+              </article>
+              <aside className="product-side" aria-labelledby="product-apps">
+                <h3 id="product-apps" className="product-side-name">
+                  {apps.name}
+                </h3>
+                <p>{apps.summary}</p>
+                <span className="more-meta">{apps.note}</span>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        {/* Experience, short: the full story is on the About page */}
+        <section id="experience" className="day section" aria-labelledby="experience-title">
           <div className="container">
             <div className="section-head">
               <div>
@@ -140,45 +210,27 @@ export default function Home() {
                 </h2>
                 <p className="lead">Three years building production web apps, at a software house and as a freelancer.</p>
               </div>
-              <div className="actions">
-                {linkedInHref ? (
-                  <a className="btn btn-line" href={linkedInHref} target="_blank" rel="noopener">
-                    LinkedIn
-                  </a>
-                ) : null}
-                <a className="btn btn-line" href={hireHref}>
-                  Hire me full time
-                </a>
-              </div>
+              <Link className="btn btn-line" href="/about/">
+                About me and my skills
+              </Link>
             </div>
             <ol className="jobs">
               {EXPERIENCE.map((job) => (
                 <li key={job.role + job.when} className="job">
                   <span className="job-when">{job.when}</span>
-                  <div className="job-body">
+                  <div>
                     <h3 className="job-role">{job.role}</h3>
                     <p className="job-where">{job.where}</p>
-                    <p className="job-text">{job.text}</p>
                   </div>
                   <ul className="job-projects" aria-label="Projects">
-                    {job.projects.map((slug) => {
-                      const p = getProject(slug)!;
-                      return (
-                        <li key={slug}>
-                          <Link href={`/work/${slug}/`}>{p.name}</Link>
-                        </li>
-                      );
-                    })}
+                    {job.projects.map((slug) => (
+                      <li key={slug}>
+                        <Link href={`/work/${slug}/`}>{getProject(slug)!.name}</Link>
+                      </li>
+                    ))}
                   </ul>
                 </li>
               ))}
-              <li className="job">
-                <span className="job-when">{EDUCATION.when}</span>
-                <div className="job-body">
-                  <h3 className="job-role">Education</h3>
-                  <p className="job-text">{EDUCATION.text}</p>
-                </div>
-              </li>
             </ol>
           </div>
         </section>
@@ -225,7 +277,7 @@ export default function Home() {
                 Questions
               </h2>
               <p className="faq-ask">
-                Something else? <a href={startProjectHref}>Ask me directly</a>
+                Something else? <Link href={contactHref}>Ask me directly</Link>
               </p>
             </div>
             <div className="faq-list">

@@ -1,0 +1,19 @@
+/* A service page. Site-wide pieces (menu bar, hero, cards, questions, ending, footer) are in globals.css. */
+
+.svc-hero-actions { margin-top: var(--space-md); }
+
+.svc-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+.svc-head-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--color-night-2); display: flex; align-items: center; justify-content: center; }
+
+.builds { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-xl) var(--space-2xl); margin-top: 56px; }
+.build { padding-top: var(--space-md); border-top: 2px solid var(--color-accent); }
+.build-title { font-size: var(--text-xl); letter-spacing: -0.02em; }
+.build-text { margin-top: var(--space-xs); max-width: 44ch; font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); }
+
+.proof { margin-top: var(--space-2xl); }
+
+.others-band { padding-block: var(--space-3xl); }
+.others-title { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+.others { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.others a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-rule-2); color: var(--color-ink); font-size: 0.9375rem; text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.others a:hover { border-color: var(--color-ink-2); }
