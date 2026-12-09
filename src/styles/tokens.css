@@ -1,0 +1,90 @@
+/* Hallmark tokens: a custom look the owner put together on the design canvas (2026-12-08): the hero and the ending
+ * from direction I (night, blue beams), "What I build" from A, the work rows from B. Every colour, face, size and space
+ * on the site comes from here. The faces are loaded by next/font in src/app/layout.tsx (--font-inter, --font-mono). */
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-body: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-card: 1.3125rem;
+  --text-title: clamp(1.875rem, 1.5vw + 1.25rem, 2.375rem);
+  --text-section: clamp(2.125rem, 2.6vw + 1.25rem, 3.25rem);
+  --text-display: clamp(3rem, 5vw + 1rem, 5.25rem);
+  --text-cta: clamp(2.5rem, 3vw + 1.5rem, 4rem);
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.045em;
+
+  /* Night: the hero, the stack band, the ending and the footer */
+  --color-night: oklch(13% 0.006 265);
+  --color-night-2: oklch(16.5% 0.008 265);
+  --color-night-3: oklch(20% 0.01 265);
+  --color-night-line: oklch(25% 0.012 265);
+  --color-night-edge: oklch(30% 0.014 265);
+  --color-on-night: oklch(94% 0.008 265);
+  --color-on-night-2: oklch(87% 0.012 265);
+  --color-on-night-muted: oklch(66% 0.02 265);
+  --color-on-night-dim: oklch(63% 0.02 265);
+
+  /* Day: services, work, process and questions */
+  --color-paper: oklch(99.6% 0.002 265);
+  --color-tint: oklch(97.2% 0.008 270);
+  --color-ink: oklch(21% 0.03 262);
+  --color-ink-2: oklch(45% 0.025 262);
+  --color-muted: oklch(52% 0.02 262);
+  --color-rule: oklch(91.5% 0.014 270);
+  --color-rule-2: oklch(87% 0.016 262);
+
+  /* The one accent: the beams' blue */
+  --color-accent: oklch(57% 0.21 265);
+  --color-accent-text: oklch(48% 0.2 265);
+  --color-accent-ink: oklch(99.6% 0.002 265);
+  --color-accent-light: oklch(74% 0.12 270);
+  --color-accent-soft: oklch(95.5% 0.025 270);
+  --color-accent-on-soft: oklch(42% 0.17 268);
+  --color-focus: oklch(74% 0.12 270);
+  --color-focus-day: oklch(48% 0.2 265);
+
+  /* Each project's panel tint, behind its screenshot */
+  --tint-blue: oklch(94.5% 0.03 270);
+  --tint-green: oklch(95.5% 0.03 165);
+  --tint-orange: oklch(95.5% 0.03 55);
+  --tint-yellow: oklch(96% 0.045 95);
+  --tint-violet: oklch(94.5% 0.03 295);
+  --tint-teal: oklch(95% 0.03 200);
+  --tint-rose: oklch(95% 0.025 0);
+
+  /* Surfaces */
+  --radius-btn: 10px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --shadow-frame: 0 30px 60px -36px oklch(30% 0.06 265 / 0.45);
+
+  /* Space */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+  --space-section: clamp(72px, 7vw + 24px, 120px);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 3vw, 40px);
+  --nav-h: 64px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}

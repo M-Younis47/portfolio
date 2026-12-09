@@ -1,0 +1,39 @@
+/* Hallmark · shape: case study, one per project · genre: atmospheric · theme: custom (the site's night and day, one beam blue) · job: hire
+ * hero: the project's name and facts on the night ground, the ending's two beams behind · nav: floating bar · footer: columns · imagery: the project's screenshot on its tinted panel, a framed stand-in until captured · signature: the blue beams, shared with the home page
+ * axes: night-and-day/grotesk-sans/cool · posture: confident · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a stand-in fills the screenshot panel until the owner's screenshots land */
+/* Hallmark · waive 44c · hero: the name, summary and facts end near y 640 at 1440x900 and the screenshot panel starts right below · the panel is the page's picture, set as its own section so the hero holds only the name and the facts */
+/* A project page. Site-wide pieces (menu bar, buttons, beams, panels, ending, footer) are in globals.css. */
+
+.work-hero { position: relative; overflow: hidden; padding: var(--space-md) 0 var(--space-3xl); }
+.work-hero-body { position: relative; padding-top: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-xs); color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.back:hover { color: var(--color-on-night); }
+.tag-night { background: color-mix(in oklab, var(--color-accent) 22%, var(--color-night)); color: var(--color-accent-light); }
+.work-title { font-size: var(--text-display); line-height: 1; letter-spacing: var(--tracking-display); max-width: 14ch; }
+.work-summary { max-width: 560px; font-size: var(--text-lg); line-height: 1.55; color: var(--color-on-night-2); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-2xl); margin: var(--space-lg) 0 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-night-line); }
+.facts dt { font-size: var(--text-sm); color: var(--color-on-night-dim); }
+.facts dd { margin: 4px 0 0; font-size: var(--text-md); font-weight: 600; }
+
+.work-shot { padding-top: var(--space-3xl); }
+
+.work-cols { display: flex; flex-wrap: wrap; gap: var(--space-2xl) 72px; align-items: flex-start; }
+.work-main { flex: 2 1 520px; min-width: 0; }
+.work-h2 { font-size: var(--text-section); }
+.work-h2-gap { margin-top: 56px; }
+.work-brief { margin-top: 20px; max-width: 62ch; font-size: var(--text-lg); line-height: 1.65; color: var(--color-ink-2); }
+.work-built { margin-top: var(--space-lg); gap: var(--space-md); }
+.work-built li { font-size: var(--text-body); max-width: 62ch; }
+.work-side { flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: var(--radius-card); background: var(--color-tint); }
+.work-side-title { font-size: var(--text-lg); letter-spacing: -0.02em; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.chips li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink); }
+.work-more-shots { display: grid; gap: var(--space-xl); margin-top: var(--space-3xl); }
+
+.next { padding-block: var(--space-3xl); }
+.next-card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); border: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.next-card:hover { border-color: var(--color-rule-2); }
+.next-label { font-size: var(--text-sm); color: var(--color-muted); }
+.next-name { font-size: var(--text-title); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.next-text { font-size: var(--text-md); color: var(--color-ink-2); }
