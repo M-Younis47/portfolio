@@ -71,7 +71,7 @@ export const EXPERIENCE = [
     projects: ["game-of-silks", "geniuschatbot"],
   },
   {
-    when: "October 2023 to February 2025",
+    when: "September 2023 to February 2025",
     role: "Full-stack developer",
     where: "Dixeam, a software house",
     text: "Client projects in backend, frontend and full-stack roles.",
