@@ -10,9 +10,9 @@ const TEXT = "From the database to the button.";
 /** Letters that rise in, 28ms apart, as in home.css. */
 const RISING = LINES.flat().join("").length;
 /** When the caret shows up, when it starts typing, and the delay between keys. */
-const CARET_AT = 150 + RISING * 28 + 500;
-const TYPE_AT = CARET_AT + 650;
-const KEY_MS = 80;
+const CARET_AT = 150 + RISING * 28 + 250;
+const TYPE_AT = CARET_AT + 350;
+const KEY_MS = 60;
 
 type Phase = "rise" | "caret" | "typing" | "typed" | "done";
 
@@ -34,7 +34,7 @@ export function HeroTitle() {
     for (let i = 1; i <= TYPED.length; i++) at(TYPE_AT + i * KEY_MS, () => setCount(i));
     const typedAt = TYPE_AT + TYPED.length * KEY_MS;
     at(typedAt + 100, () => setPhase("typed"));
-    at(typedAt + 450, () => setPhase("done"));
+    at(typedAt + 250, () => setPhase("done"));
     return () => timers.forEach(clearTimeout);
   }, []);
 
