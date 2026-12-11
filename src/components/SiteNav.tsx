@@ -4,9 +4,9 @@ import { LogoMark } from "./Logo";
 
 const MENU = [
   // With the leading slash, so they reach the home page's sections from any other page too.
-  { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
-  { label: "Products", href: "/#products" },
+  { label: "Services", href: "/#services" },
+  { label: "Experience", href: "/#experience" },
   { label: "About", href: "/about/" },
 ];
 
@@ -28,7 +28,7 @@ export function SiteNav() {
               {item.label}
             </Link>
           ))}
-          <Link className="btn btn-light btn-sm" href={contactHref}>
+          <Link className="btn btn-accent btn-sm" href={contactHref}>
             Hire me
           </Link>
         </nav>

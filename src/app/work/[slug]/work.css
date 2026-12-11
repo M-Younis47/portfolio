@@ -1,26 +1,45 @@
-/* A project page. Site-wide pieces (menu bar, buttons, beams, panels, ending, footer) are in globals.css. */
+/* A project page. Site-wide pieces (menu bar, hero, frames, chips, ending, footer) are in globals.css. */
 
-/* The hero is PageHero (globals.css); these are the project's facts inside it. */
-.facts { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-2xl); margin: var(--space-lg) 0 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-night-line); }
-.facts dt { font-size: var(--text-sm); color: var(--color-on-night-dim); }
-.facts dd { margin: 4px 0 0; font-size: var(--text-md); font-weight: 600; }
+/* The hero leaves room at the bottom for the frame that overlaps it */
+.work-hero { padding-bottom: 240px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin: var(--space-xl) 0 0; border-top: 1px solid var(--color-night-line); animation: rise 1s 0.3s var(--ease-out) both; }
+.facts div { padding: 20px 20px 0 0; }
+.facts div + div { padding-left: 20px; border-left: 1px solid var(--color-night-line); }
+.facts dt { margin-bottom: 6px; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-on-night-muted); }
+.facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.15; }
+.work-actions { margin-top: var(--space-lg); }
+@media (max-width: 48rem) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
+  .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
 
-.work-shot { padding-top: var(--space-3xl); }
+/* The live site (or the system) pulled up over the hero */
+.work-shot .container { margin-top: -200px; position: relative; }
+.work-cap { margin-top: 14px; font-size: var(--text-sm); color: var(--color-muted); }
 
-.work-cols { display: flex; flex-wrap: wrap; gap: var(--space-2xl) 72px; align-items: flex-start; }
-.work-main { flex: 2 1 520px; min-width: 0; }
-.work-h2 { font-size: var(--text-section); }
-.work-h2-gap { margin-top: 56px; }
-.work-brief { margin-top: 20px; max-width: 62ch; font-size: var(--text-lg); line-height: 1.65; color: var(--color-ink-2); }
-.work-built { margin-top: var(--space-lg); gap: var(--space-md); }
-.work-built li { font-size: var(--text-body); max-width: 62ch; }
-.work-side { flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: var(--radius-card); background: var(--color-tint); }
-.work-side-title { font-size: var(--text-lg); letter-spacing: -0.02em; }
-.work-more-shots { display: grid; gap: var(--space-xl); margin-top: var(--space-3xl); }
+/* A label on the left, the content on the right */
+.work-two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-lg) 64px; align-items: start; }
+.work-two .kicker { margin: 10px 0 0; }
+.work-brief { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1.4vw + 1.1rem, 2.5rem); line-height: 1.2; letter-spacing: -0.02em; }
+.work-built-band { padding-top: 0; }
+.built { list-style: none; }
+.built li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding: 26px 0; border-top: 1px solid var(--color-rule); font-size: 1.25rem; line-height: 1.45; }
+.built li:last-child { border-bottom: 1px solid var(--color-rule); }
+.built-n { font-family: var(--font-display); font-weight: 300; font-size: 1.875rem; letter-spacing: -0.03em; color: var(--color-rule-soft); transition: color var(--dur) var(--ease); }
+.built li:hover .built-n { color: var(--color-accent); }
+.work-chips { margin-top: 0; }
+.work-chips li { min-height: 38px; padding: 0 14px; font-size: 0.8125rem; }
+@media (max-width: 56rem) { .work-two { grid-template-columns: minmax(0, 1fr); } }
 
-.next { padding-block: var(--space-3xl); }
-.next-card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); border: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; transition: border-color var(--dur) var(--ease); }
-.next-card:hover { border-color: var(--color-rule-2); }
-.next-label { font-size: var(--text-sm); color: var(--color-muted); }
-.next-name { font-size: var(--text-title); font-weight: 700; letter-spacing: var(--tracking-tight); }
-.next-text { font-size: var(--text-md); color: var(--color-ink-2); }
+/* How it fits together */
+.work-sys { margin-top: 56px; }
+
+/* The next project, large */
+.next-band { border-bottom: 1px solid var(--color-night-line); }
+.next { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xl); padding-block: 80px; color: var(--color-on-night); text-decoration: none; }
+.next-label { display: block; margin-bottom: 14px; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-on-night-muted); }
+.next-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 6vw + 1rem, 7.5rem); line-height: 0.92; letter-spacing: var(--tracking-display); transition: color 300ms var(--ease); }
+.next:hover .next-name { color: var(--color-accent); }
+.next-go { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--color-night-edge); display: flex; align-items: center; justify-content: center; font-size: 1.875rem; transition: transform 500ms var(--ease-out), background-color 300ms, border-color 300ms, color 300ms; }
+.next:hover .next-go { transform: rotate(-45deg); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
+@media (max-width: 40rem) { .next-go { width: 64px; height: 64px; } }

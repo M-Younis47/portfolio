@@ -1,12 +1,15 @@
-/* Design tokens: every colour, face, size and space on the site comes from here. Night sections (hero, stack, ending,
- * footer) and day sections (services, work, experience, process, FAQ) share one accent, the beams' blue.
- * The faces are loaded by next/font in src/app/layout.tsx (--font-inter, --font-jetbrains). */
+/* Design tokens: every colour, face, size and space on the site comes from here.
+ * Charcoal sections (hero, services, stack, ending, footer) and stone sections (work, experience, process, questions)
+ * share one accent, a signal orange. The faces are loaded by next/font in src/app/layout.tsx. */
 :root {
   color-scheme: light;
 
-  /* Type */
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Type: Bricolage Grotesque for headings, Instrument Serif italic for a word or two, Geist for text, Geist Mono for
+   * small labels */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -14,60 +17,59 @@
   --text-lg: 1.1875rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.625rem;
-  --text-card: 1.3125rem;
-  --text-title: clamp(1.875rem, 1.5vw + 1.25rem, 2.375rem);
-  --text-section: clamp(2.125rem, 2.6vw + 1.25rem, 3.25rem);
-  --text-display: clamp(3rem, 5vw + 1rem, 5.25rem);
-  --text-cta: clamp(2.5rem, 3vw + 1.5rem, 4rem);
-  --tracking-tight: -0.035em;
-  --tracking-display: -0.045em;
+  --text-card: 1.5rem;
+  --text-title: clamp(2.5rem, 3vw + 1.25rem, 4.25rem);
+  --text-section: clamp(2.75rem, 4.2vw + 1rem, 5.5rem);
+  --text-display: clamp(3.25rem, 5.6vw + 0.5rem, 6.25rem);
+  --text-page: clamp(3rem, 6.4vw + 0.5rem, 8.5rem);
+  --text-cta: clamp(4rem, 10vw + 1rem, 11.5rem);
+  --tracking-tight: -0.03em;
+  --tracking-display: -0.035em;
 
-  /* Night: the hero, the stack band, the ending and the footer */
-  --color-night: oklch(13% 0.006 265);
-  --color-night-2: oklch(16.5% 0.008 265);
-  --color-night-3: oklch(20% 0.01 265);
-  --color-night-line: oklch(25% 0.012 265);
-  --color-night-edge: oklch(30% 0.014 265);
-  --color-on-night: oklch(94% 0.008 265);
-  --color-on-night-2: oklch(87% 0.012 265);
-  --color-on-night-muted: oklch(66% 0.02 265);
-  --color-on-night-dim: oklch(63% 0.02 265);
+  /* Charcoal: the hero, services, the stack band, the ending and the footer */
+  --color-night: #1a1917;
+  --color-night-2: #22211e;
+  --color-night-3: #2a2925;
+  --color-night-line: #2e2d29;
+  --color-night-edge: #3a3a34;
+  --color-on-night: #f2f0ea;
+  --color-on-night-2: #cfccc3;
+  --color-on-night-muted: #a6a49c;
+  --color-on-night-dim: #8f8d85;
 
-  /* Day: services, work, process and questions */
-  --color-paper: oklch(99.6% 0.002 265);
-  --color-tint: oklch(97.2% 0.008 270);
-  --color-ink: oklch(21% 0.03 262);
-  --color-ink-2: oklch(45% 0.025 262);
-  --color-muted: oklch(52% 0.02 262);
-  --color-rule: oklch(91.5% 0.014 270);
-  --color-rule-2: oklch(87% 0.016 262);
+  /* Stone: work, experience, process and questions */
+  --color-paper: #e4ddd0;
+  --color-tint: #dcd4c5;
+  --color-card: #ede7dc;
+  --color-card-hover: #f4efe6;
+  --color-field: #f6f2ea;
+  --color-ink: #1a1917;
+  --color-ink-2: #4a463f;
+  --color-muted: #5a554c;
+  --color-rule: #cfc6b6;
+  --color-rule-2: #bdb3a1;
+  --color-rule-soft: #b8ae9c;
 
-  /* The one accent: the beams' blue */
-  --color-accent: oklch(57% 0.21 265);
-  --color-accent-text: oklch(48% 0.2 265);
-  --color-accent-ink: oklch(99.6% 0.002 265);
-  --color-accent-light: oklch(74% 0.12 270);
-  --color-accent-soft: oklch(95.5% 0.025 270);
-  --color-accent-on-soft: oklch(42% 0.17 268);
-  --color-focus: oklch(74% 0.12 270);
-  --color-focus-day: oklch(48% 0.2 265);
-
-  /* Each project's panel tint, behind its screenshot */
-  --tint-blue: oklch(94.5% 0.03 270);
-  --tint-green: oklch(95.5% 0.03 165);
-  --tint-orange: oklch(95.5% 0.03 55);
-  --tint-yellow: oklch(96% 0.045 95);
-  --tint-violet: oklch(94.5% 0.03 295);
-  --tint-teal: oklch(95% 0.03 200);
-  --tint-rose: oklch(95% 0.025 0);
+  /* The one accent: signal orange */
+  --color-accent: #ff5a1f;
+  --color-accent-hover: #ff7a47;
+  --color-accent-text: #b4400f;
+  --color-accent-ink: #1a1917;
+  --color-accent-light: #ff7a47;
+  --color-accent-soft: #f3d3bf;
+  --color-accent-on-soft: #8a300a;
+  --color-focus: #ff7a47;
+  --color-focus-day: #b4400f;
 
   /* Surfaces */
-  --radius-btn: 10px;
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  --radius-btn: 999px;
+  --radius-field: 12px;
+  --radius-card: 18px;
+  --radius-panel: 16px;
   --radius-pill: 999px;
-  --shadow-frame: 0 30px 60px -36px oklch(30% 0.06 265 / 0.45);
-  --shadow-nav: 0 12px 32px -18px oklch(10% 0.02 265 / 0.6);
+  --shadow-frame: 0 40px 80px -40px rgb(26 25 23 / 0.45), 0 0 0 1px rgb(26 25 23 / 0.1);
+  --shadow-frame-hover: 0 60px 100px -40px rgb(26 25 23 / 0.55), 0 0 0 1px rgb(255 90 31 / 0.5);
+  --shadow-nav: 0 12px 32px -18px rgb(0 0 0 / 0.6);
 
   /* Space */
   --space-2xs: 4px;
@@ -78,16 +80,17 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-3xl: 72px;
-  --space-section: clamp(72px, 7vw + 24px, 120px);
+  --space-section: clamp(84px, 6vw + 32px, 120px);
 
   /* Layout */
-  --container: 1200px;
-  --gutter: clamp(20px, 3vw, 40px);
+  --container: 1184px;
+  --gutter: clamp(20px, 3.4vw, 48px);
   --nav-h: 64px;
   /* The fixed menu bar's height plus its gap from the top: the room every hero leaves above its content */
   --nav-space: calc(var(--space-md) + var(--nav-h));
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur: 200ms;
 }

@@ -10,13 +10,14 @@ My portfolio as a full-stack developer: what I build, the products I've worked o
 
 - **A home page:** services, recent work, experience, stack, process and an FAQ.
 - **A page per client project**, generated statically from one data file, each with the brief, what I built and the stack.
-- **System diagrams instead of screenshots.** The client products are private or no longer live, so each one shows how its system fits together (screens, server, data and services), drawn in HTML and CSS from the project's real code.
+- **The live sites, in browser frames** that scroll through the whole page on hover. Products without a public site show how their system fits together instead (screens, server, data and services), drawn in HTML and CSS from the project's real code.
+- **Motion in plain CSS:** a request running through every layer of a product in the hero, scrolling marquees, and sections that rise in as you scroll. All of it stops for visitors who prefer reduced motion.
 
 ## Stack
 
 - Next.js 16 (App Router), React 19 and TypeScript, exported as a static site
 - Plain CSS with design tokens: no CSS framework, no client-side JavaScript beyond what Next.js needs
-- Self-hosted fonts (Inter and JetBrains Mono), so no requests go to Google
+- Self-hosted fonts (Bricolage Grotesque, Instrument Serif, Geist and Geist Mono), so no requests go to Google
 - Accessible by default: keyboard focus, reduced-motion support, real headings and landmarks, and an FAQ that works without JavaScript
 
 ## Run it

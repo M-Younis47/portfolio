@@ -61,28 +61,48 @@ export const STEPS = [
   { title: "Launch and support", text: "Go live, then fixes and new features as the product grows." },
 ];
 
-/** For employers as well as clients. */
-export const EXPERIENCE = [
+/**
+ * For employers as well as clients. `from` and `to` are the first and last month (YYYY-MM; no `to` means it's still
+ * going), and `bar` is the job's label on the home page's timeline.
+ */
+export const EXPERIENCE: {
+  when: string;
+  role: string;
+  where: string;
+  text: string;
+  projects: string[];
+  from: string;
+  to?: string;
+  bar: string;
+}[] = [
   {
-    when: "March 2025 to now",
+    when: "June 2025 to now",
     role: "Freelance full-stack developer",
     where: "Remote",
     text: "Long-running product work for clients, owning features end to end across the backend and the frontend.",
-    projects: ["game-of-silks", "geniuschatbot"],
+    projects: ["game-of-silks", "geniuschatbot", "walks-of-dubai"],
+    from: "2025-06",
+    bar: "Freelance",
   },
   {
-    when: "September 2023 to February 2025",
+    when: "September 2023 to May 2025",
     role: "Full-stack developer",
     where: "Dixeam, a software house",
     text: "Client projects in backend, frontend and full-stack roles.",
     projects: ["lukaki", "easi-power-box", "edu-plus-lms", "metanoia-fit", "svgcreators"],
+    from: "2023-09",
+    to: "2025-05",
+    bar: "Dixeam, full stack",
   },
   {
     when: "March 2023 to August 2023",
     role: "Node.js developer intern",
     where: "Dixeam, a software house",
     text: "Backend APIs in Node.js and Express under senior developers: CRUD and validation with MongoDB, JWT sign-in and third-party integrations.",
-    projects: [] as string[],
+    projects: [],
+    from: "2023-03",
+    to: "2023-08",
+    bar: "Intern",
   },
 ];
 
@@ -91,7 +111,7 @@ export const EDUCATION = { when: "2015 to 2019", text: "BS Computer Science, Uni
 /** The About page's opening. Facts only: the jobs, the products and how I work. */
 export const ABOUT = [
   "I'm a full-stack developer in Pakistan, working remotely. For three years I've built production web apps in TypeScript, from the database and the API to the screens people use.",
-  "I started at Dixeam, a software house, as a Node.js intern in 2023, then worked on client projects in backend, frontend and full-stack roles. Since March 2025 I've freelanced on long-running products, owning features end to end. I also build and run products of my own, on my own server.",
+  "I started at Dixeam, a software house, as a Node.js intern in 2023, then worked on client projects in backend, frontend and full-stack roles. Since June 2025 I've freelanced on long-running products, owning features end to end. I also build and run products of my own, on my own server.",
 ];
 
 export const HOW_I_WORK = [

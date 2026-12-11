@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <PageHero id="service-title" title={page.headline} summary={page.intro} tag={page.title} back={{ href: "/#services", label: "All services" }}>
         <div className="actions svc-hero-actions">
-          <Link className="btn btn-light" href={`${contactHref}?for=${page.slug}`}>
+          <Link className="btn btn-accent" href={`${contactHref}?for=${page.slug}`}>
             Tell me about your project
           </Link>
         </div>

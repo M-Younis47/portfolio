@@ -1,6 +1,6 @@
 /**
- * The mark, shared with thedevdesk.si: </> resting on a desk line. Here the tile is the accent blue and the
- * marks are white, so it reads on the night ground. Colours come from tokens (site.css, .mark-*).
+ * The mark, shared with thedevdesk.si: </> resting on a desk line. Here the tile is the accent orange and the marks
+ * are charcoal. Colours come from tokens (globals.css, .mark-*).
  */
 export function LogoMark() {
   return (

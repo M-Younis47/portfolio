@@ -25,7 +25,7 @@ export default function AboutPage() {
 
       <PageHero id="about-title" title={SITE.fullName} tag={SITE.role} summary={SITE.availability}>
         <div className="actions about-actions">
-          <Link className="btn btn-light" href={hireHref}>
+          <Link className="btn btn-accent" href={hireHref}>
             Hire me
           </Link>
           {profileLinks.map((p) => (

@@ -5,21 +5,32 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "./globals.css";
 
-// Inter for everything; JetBrains Mono only for small code-like lines (the stack line, the process step numbers).
-// Self-hosted (src/app/fonts/, both SIL Open Font License, from the @fontsource packages): builds don't need Google
-// Fonts, and visitors' browsers never contact Google.
-const inter = localFont({
-  src: "./fonts/inter-latin-wght.woff2",
-  variable: "--font-inter",
+// Bricolage Grotesque for headings, Instrument Serif italic for a word or two in them, Geist for text and Geist Mono
+// for small labels. Self-hosted (src/app/fonts/, all SIL Open Font License, from the @fontsource packages): builds
+// don't need Google Fonts, and visitors' browsers never contact Google.
+const display = localFont({
+  src: "./fonts/bricolage-grotesque-latin-standard.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+const serif = localFont({
+  src: "./fonts/instrument-serif-latin-400-italic.woff2",
+  variable: "--font-instrument",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+});
+const body = localFont({
+  src: "./fonts/geist-latin-wght.woff2",
+  variable: "--font-geist",
   weight: "100 900",
   display: "swap",
 });
 const mono = localFont({
-  src: [
-    { path: "./fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-jetbrains",
+  src: "./fonts/geist-mono-latin-wght.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -32,12 +43,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080a",
+  themeColor: "#1a1917",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${serif.variable} ${body.variable} ${mono.variable}`}>
       {/* Browser extensions (ColorZilla, Grammarly) add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>{children}</body>
     </html>

@@ -2,7 +2,7 @@
  * The client projects shown on the site. Every fact comes from the work itself: no invented metrics, quotes or results.
  */
 
-export type Tint = "blue" | "green" | "orange" | "yellow" | "violet" | "teal" | "rose";
+export type Shot = { src: string; alt: string; width: number; height: number };
 
 export type Project = {
   slug: string;
@@ -24,12 +24,18 @@ export type Project = {
   /** The project page: everything I built. */
   built: string[];
   stack: string[];
-  tint: Tint;
-  /** Screenshots under public/work/<slug>/. Empty until they're captured; a framed stand-in shows meanwhile. */
-  shots: { src: string; alt: string }[];
+  /** The live product, when it has a public site. `note` is the line under its screenshot. */
+  site?: { href: string; label: string; note: string };
+  /**
+   * Screenshots under public/work/<slug>/, full-page captures of the live site: the frame scrolls through them on
+   * hover. Without one, the project's system diagram (src/lib/systems.ts) takes the frame's place.
+   */
+  shots: Shot[];
+  /** Game of Silks only: race lanes above its system diagram. */
+  race?: boolean;
 };
 
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     slug: "game-of-silks",
     name: "Game of Silks",
@@ -55,8 +61,8 @@ export const PROJECTS: Project[] = [
       "Radar geolocation for play eligibility, with VPN and proxy detection and location logs that can be audited",
     ],
     stack: ["Next.js 14", "TypeScript", "NestJS", "MongoDB", "Firebase Cloud Functions", "Radar"],
-    tint: "blue",
     shots: [],
+    race: true,
   },
   {
     slug: "geniuschatbot",
@@ -81,8 +87,34 @@ export const PROJECTS: Project[] = [
       "A reworked signup and onboarding, and fixes for critical frontend and backend bugs",
     ],
     stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Sequelize", "Socket.IO", "OpenAI", "PayPal"],
-    tint: "green",
-    shots: [],
+    site: { href: "https://chatgenius.ai/", label: "chatgenius.ai", note: "The product's site today." },
+    shots: [{ src: "/work/geniuschatbot/home.jpg", alt: "The chatgenius.ai home page", width: 1200, height: 2500 }],
+  },
+  {
+    slug: "walks-of-dubai",
+    name: "Walks of Dubai",
+    kind: "Tourism",
+    role: "Frontend",
+    time: "4 months",
+    where: "Freelance",
+    short: "A mobile-first React site for a Dubai tour company.",
+    summary: "A mobile-first website for a Dubai tour company, showing its tours to travellers planning a trip.",
+    highlights: [
+      "Mobile-first, for travellers browsing on the go",
+      "Tours and experiences in a clear, visual format",
+      "A fast React single-page app",
+    ],
+    brief:
+      "Walks of Dubai is a local tour operator. Travellers compare many tour companies before they book, usually on their phones, so it needed a fast, mobile-friendly site that shows its experiences clearly and makes it easy to get in touch.",
+    built: [
+      "A mobile-first site for travellers browsing on the go",
+      "Tours and experiences presented in a clear, visual format",
+      "A fast React single-page app",
+      "Responsive layouts from phone to desktop",
+    ],
+    stack: ["React", "JavaScript", "Responsive design"],
+    site: { href: "https://www.walksofdubai.com/", label: "walksofdubai.com", note: "The live site." },
+    shots: [{ src: "/work/walks-of-dubai/home.jpg", alt: "The walksofdubai.com home page", width: 1200, height: 2358 }],
   },
   {
     slug: "lukaki",
@@ -104,7 +136,6 @@ export const PROJECTS: Project[] = [
       "The admin dashboard for product management, order tracking and user management",
     ],
     stack: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Shadcn", "Express", "MongoDB", "Stripe", "Socket.IO", "Algolia"],
-    tint: "orange",
     shots: [],
   },
   {
@@ -130,8 +161,12 @@ export const PROJECTS: Project[] = [
       "Kept Auth0 sign-in, the Google Maps views and the amCharts load charts working through the move",
     ],
     stack: ["Next.js", "React", "Redux Toolkit", "Tailwind CSS", "Shadcn", "Google Maps API", "amCharts", "Auth0"],
-    tint: "yellow",
-    shots: [],
+    site: {
+      href: "https://boxpower.io/platform/easi",
+      label: "boxpower.io",
+      note: "The product's page at BoxPower. I moved the app itself to Next.js.",
+    },
+    shots: [{ src: "/work/easi-power-box/home.jpg", alt: "The EASI page on boxpower.io", width: 1200, height: 2500 }],
   },
   {
     slug: "edu-plus-lms",
@@ -151,7 +186,6 @@ export const PROJECTS: Project[] = [
       "Versioned REST APIs with request validation, plus bulk CSV and ZIP import and export",
     ],
     stack: ["Node.js", "Express", "MongoDB", "Mongoose", "Stripe", "OpenAI"],
-    tint: "violet",
     shots: [],
   },
   {
@@ -172,7 +206,11 @@ export const PROJECTS: Project[] = [
       "The PostgreSQL schema, with Sequelize migrations and seeders",
     ],
     stack: ["Node.js", "Express", "PostgreSQL", "Sequelize", "Socket.IO", "Stripe"],
-    tint: "teal",
+    site: {
+      href: "https://metanoiafitness.cl/",
+      label: "metanoiafitness.cl",
+      note: "The live site. My part was the backend behind it.",
+    },
     shots: [],
   },
   {
@@ -194,13 +232,19 @@ export const PROJECTS: Project[] = [
       "All of it on my own, end to end",
     ],
     stack: ["React", "Node.js", "Express", "Sharp", "Potrace", "SVGO"],
-    tint: "rose",
-    shots: [],
+    site: { href: "https://svgcreator.com/", label: "svgcreator.com", note: "Built on my own, end to end." },
+    shots: [{ src: "/work/svgcreators/home.jpg", alt: "The svgcreator.com home page", width: 1200, height: 550 }],
   },
 ];
 
-/** The four shown as wide rows on the home page, in this order. */
-export const FEATURED = ["game-of-silks", "geniuschatbot", "lukaki", "easi-power-box"];
+/** The ones shown as wide rows on the home page, in this order. The rest are cards below them. */
+export const FEATURED = ["game-of-silks", "geniuschatbot", "walks-of-dubai", "easi-power-box", "svgcreators"];
+
+/** Metanoia.fit, Lukaki and Edu+ LMS come last, as cards. */
+const ORDER = [...FEATURED, "metanoia-fit", "lukaki", "edu-plus-lms"];
+
+/** Every project, in the order the site shows them: the numbers, "02 of 07" and "Next project" all follow it. */
+export const PROJECTS: Project[] = ORDER.map((slug) => ALL_PROJECTS.find((p) => p.slug === slug)!);
 
 export const featuredProjects = FEATURED.map((slug) => PROJECTS.find((p) => p.slug === slug)!);
 export const moreProjects = PROJECTS.filter((p) => !FEATURED.includes(p.slug));
@@ -210,5 +254,5 @@ export function getProject(slug: string) {
 }
 
 export function projectTag(p: Project) {
-  return `${p.kind}, ${p.role.toLowerCase()}, ${p.time}`;
+  return `${p.kind}, ${p.role.toLowerCase()}`;
 }
