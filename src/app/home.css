@@ -5,13 +5,31 @@
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 96px 96px; }
 .hero-eyebrow { margin-bottom: 28px; }
 .hero-title { font-size: var(--text-display); line-height: 0.95; letter-spacing: var(--tracking-display); }
-/* The headline's words come into focus one after another, then a line draws itself under the last one */
-.hero-title .line { display: block; }
-.hero-title .word { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(0.18em); animation: word-in 0.9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 90ms + 100ms); }
-@keyframes word-in { to { opacity: 1; filter: blur(0); transform: none; } }
 .hero-title .serif { position: relative; font-size: 1.08em; letter-spacing: -0.02em; }
-.hero-title .serif::after { content: ""; position: absolute; left: 0.04em; right: 0.16em; bottom: 0.04em; height: 0.055em; border-radius: 1em; background: var(--color-accent); transform: scaleX(0); transform-origin: left; animation: underline 0.8s 1.05s var(--ease-out) forwards; }
+.hero-title .serif::after { content: ""; position: absolute; left: 0.04em; right: 0.16em; bottom: 0.04em; height: 0.055em; border-radius: 1em; background: var(--color-accent); transform: scaleX(0); transform-origin: left; animation: underline 0.7s 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 @keyframes underline { to { transform: scaleX(1); } }
+
+/* The home headline (HeroTitle): each letter rises from behind its line's mask, then a caret types the last word
+   and the line draws under it. Only transform animates. The padding keeps the italic's overhang and the underline
+   inside the mask; the negative margin gives the space back. */
+.hero-type .line { display: block; overflow: hidden; padding: 0 0.12em 0.1em 0; margin-bottom: -0.1em; }
+.hero-type .w { display: inline-block; white-space: nowrap; }
+.hero-type .rise { display: inline-block; transform: translateY(115%); animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: calc(var(--n) * 28ms + 150ms); }
+@keyframes rise-in { to { transform: none; } }
+.hero-type .key { visibility: hidden; }
+.hero-type .key.on { visibility: visible; }
+.hero-type .serif::after { animation: none; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.hero-type.typed .serif::after { transform: scaleX(1); }
+.caret { position: relative; display: inline-block; width: 0; }
+.caret::after { content: ""; position: absolute; left: 0.03em; bottom: -0.06em; width: 0.07em; height: 0.82em; background: var(--color-accent); animation: blink 1s steps(1) infinite; }
+.caret-typing::after { animation: none; }
+.caret-gone { opacity: 0; transition: opacity 0.4s 0.5s; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .hero-type .rise { animation: none; transform: none; }
+  .hero-type .key { visibility: visible; }
+  .hero-type .serif::after { transform: scaleX(1); }
+}
 .hero-text { margin-top: 30px; max-width: 520px; font-size: var(--text-lg); line-height: 1.55; color: var(--color-on-night-2); animation: fade-up 1s 0.5s both; }
 .hero-text strong { color: var(--color-on-night); font-weight: 600; }
 .hero-actions { margin-top: 36px; animation: fade-up 1s 0.65s both; }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Closing } from "@/components/Closing";
+import { HeroTitle } from "@/components/HeroTitle";
 import { Plus } from "@/components/Icons";
 import { ProjectFrame } from "@/components/ProjectFrame";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,13 +10,6 @@ import { EDUCATION, EXPERIENCE, FAQS, PRODUCTS, ROUTES, SERVICES, STACK, STEPS }
 import { featuredProjects, moreProjects, PROJECTS } from "@/lib/projects";
 import { contactHref, SITE } from "@/lib/site";
 import "./home.css";
-
-/** The headline, line by line. Its words fade in one after another; the last one is set in the serif. */
-const HEADLINE = [
-  ["From", "the"],
-  ["database", "to"],
-  ["the", "button."],
-];
 
 /** Who each "What brings you here?" door is for, in the order of ROUTES. */
 const AUDIENCES = ["Clients", "Teams", "Employers"];
@@ -80,24 +74,7 @@ export default function Home() {
               <span className="dot" aria-hidden />
               {SITE.availability}
             </p>
-            <h1 id="hero-title" className="hero-title">
-              {HEADLINE.map((line, l) => (
-                <span key={l} className="line">
-                  {line.map((word, w) => {
-                    const i = HEADLINE.slice(0, l).flat().length + w;
-                    const last = l === HEADLINE.length - 1 && w === line.length - 1;
-                    return (
-                      <span key={word}>
-                        {w > 0 ? " " : null}
-                        <span className="word" style={{ "--i": i } as React.CSSProperties}>
-                          {last ? <em className="serif">{word}</em> : word}
-                        </span>
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h1>
+            <HeroTitle />
             <p className="hero-text">
               <strong>Your product, built end to end.</strong> I&apos;m a full-stack developer building web apps, MVPs,
               websites and stores in TypeScript, from the API to the screen people use.
