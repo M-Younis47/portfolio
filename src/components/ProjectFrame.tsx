@@ -16,7 +16,9 @@ export function ProjectFrame({ project, priority = false, large = false }: { pro
           <div className="track" aria-hidden>
             {[1, 2, 3, 4].map((n) => (
               <span key={n} className={`lane lane-${n}`}>
-                <span className="horse">{n}</span>
+                <span className="horse">
+                  <span>{n}</span>
+                </span>
               </span>
             ))}
             <span className="finish" />

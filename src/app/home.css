@@ -44,21 +44,26 @@
 .dir-up { opacity: 0; animation: dir-up 4.8s linear infinite; }
 @keyframes dir-down { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes dir-up { 0%, 50% { opacity: 0; } 55%, 100% { opacity: 1; } }
+/* Every moving part here animates transform or opacity only. The packet is an invisible runner as tall as its trip
+   (2% to 98% of the track, less the dot), so translateY(100%) carries the dot drawn at its top down the track. */
 .slice-track { position: absolute; left: 36px; top: 78px; bottom: 30px; width: 2px; background: repeating-linear-gradient(180deg, var(--color-night-edge) 0 6px, transparent 6px 12px); }
-.packet { position: absolute; left: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18), 0 0 28px 6px rgb(255 90 31 / 0.55); animation: travel 4.8s linear infinite; }
-@keyframes travel { 0% { top: 2%; } 45%, 55% { top: calc(98% - 14px); } 100% { top: 2%; } }
-.layer { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: 16px 18px; margin-bottom: 10px; border: 1px solid var(--color-night-line); border-radius: 14px; background: #1e1d1a; color: var(--color-on-night-muted); }
+.packet { position: absolute; left: -6px; top: 2%; width: 14px; height: calc(96% - 14px); animation: travel 4.8s linear infinite; }
+.packet::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18), 0 0 28px 6px rgb(255 90 31 / 0.55); }
+@keyframes travel { 0%, 100% { transform: none; } 45%, 55% { transform: translateY(100%); } }
+/* A layer lights up by fading in an orange copy of its own box behind the text. */
+.layer { position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: 16px 18px; margin-bottom: 10px; border: 1px solid var(--color-night-line); border-radius: 14px; background: #1e1d1a; color: var(--color-on-night-muted); }
+.layer::before { content: ""; position: absolute; z-index: -1; inset: -1px; border: 1px solid var(--color-accent); border-radius: inherit; background: #33190b; opacity: 0; }
 .layer:last-child { margin-bottom: 0; }
 .layer b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--color-on-night); }
 .layer span { font-family: var(--font-mono); font-size: 0.8125rem; text-align: right; }
-.layer-1 { animation: lit-1 4.8s linear infinite; }
-.layer-2 { animation: lit-2 4.8s linear infinite; }
-.layer-3 { animation: lit-3 4.8s linear infinite; }
-.layer-4 { animation: lit-4 4.8s linear infinite; }
-@keyframes lit-1 { 0%, 12%, 88%, 100% { border-color: var(--color-night-line); background: #1e1d1a; } 5%, 95% { border-color: var(--color-accent); background: #33190b; } }
-@keyframes lit-2 { 0%, 10%, 24%, 76%, 90%, 100% { border-color: var(--color-night-line); background: #1e1d1a; } 17%, 83% { border-color: var(--color-accent); background: #33190b; } }
-@keyframes lit-3 { 0%, 21%, 35%, 65%, 79%, 100% { border-color: var(--color-night-line); background: #1e1d1a; } 28%, 72% { border-color: var(--color-accent); background: #33190b; } }
-@keyframes lit-4 { 0%, 33%, 67%, 100% { border-color: var(--color-night-line); background: #1e1d1a; } 40%, 60% { border-color: var(--color-accent); background: #33190b; } }
+.layer-1::before { animation: lit-1 4.8s linear infinite; }
+.layer-2::before { animation: lit-2 4.8s linear infinite; }
+.layer-3::before { animation: lit-3 4.8s linear infinite; }
+.layer-4::before { animation: lit-4 4.8s linear infinite; }
+@keyframes lit-1 { 0%, 12%, 88%, 100% { opacity: 0; } 5%, 95% { opacity: 1; } }
+@keyframes lit-2 { 0%, 10%, 24%, 76%, 90%, 100% { opacity: 0; } 17%, 83% { opacity: 1; } }
+@keyframes lit-3 { 0%, 21%, 35%, 65%, 79%, 100% { opacity: 0; } 28%, 72% { opacity: 1; } }
+@keyframes lit-4 { 0%, 33%, 67%, 100% { opacity: 0; } 40%, 60% { opacity: 1; } }
 
 /* The products I've built, scrolling past under the hero */
 .marquee { position: relative; overflow: hidden; padding: 26px 0; border-top: 1px solid var(--color-night-line); }
@@ -160,8 +165,11 @@
 .yrs-bar { position: absolute; top: 14px; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; overflow: hidden; white-space: nowrap; font-size: var(--text-sm); font-weight: 600; }
 .yrs-first { background: var(--color-rule); color: var(--color-ink); }
 .yrs-mid { background: var(--color-ink); color: var(--color-on-night); }
-.yrs-now { background: var(--color-accent); color: var(--color-ink); background-image: repeating-linear-gradient(115deg, transparent 0 14px, rgb(255 255 255 / 0.18) 14px 28px); background-size: 200% 100%; animation: stripes 3s linear infinite; }
-@keyframes stripes { to { background-position: -60px 0; } }
+/* The stripes sit on a layer wider than the bar that slides left by two stripe periods (28px across the 115deg
+   stripes, so 28px / sin(115deg) along the bar) and loops seamlessly. */
+.yrs-now { isolation: isolate; background: var(--color-accent); color: var(--color-ink); }
+.yrs-now::before { content: ""; position: absolute; z-index: -1; inset: 0 -80px 0 0; background: repeating-linear-gradient(115deg, transparent 0 14px, rgb(255 255 255 / 0.18) 14px 28px); animation: stripes 3s linear infinite; }
+@keyframes stripes { to { transform: translateX(calc(-56px / sin(115deg))); } }
 .jobs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .job { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: var(--radius-card); background: var(--color-card); border: 1px solid var(--color-rule); }
 .job .mono { color: var(--color-muted); }
@@ -188,8 +196,10 @@
 /* How a project runs: four steps on a dashed line, a dot running along it */
 .flow { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); padding-top: 44px; }
 .flow::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: repeating-linear-gradient(90deg, var(--color-rule-soft) 0 6px, transparent 6px 12px); }
-.flow::after { content: ""; position: absolute; top: 2px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18); animation: along 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-@keyframes along { from { left: 0; } to { left: calc(100% - 14px); } }
+/* The dot and its ring are drawn at the left end of an invisible runner as wide as the trip (the line less the dot),
+   so translateX(100%) carries the dot to the end with transform alone. */
+.flow::after { content: ""; position: absolute; top: -4px; left: -6px; width: calc(100% - 14px); height: 26px; background: radial-gradient(circle at 13px 13px, var(--color-accent) 6.5px, rgb(255 90 31 / 0.18) 7.5px 12.5px, transparent 13px) no-repeat 0 0 / 26px 26px; animation: along 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes along { from { transform: none; } to { transform: translateX(100%); } }
 .flow-step { display: flex; flex-direction: column; gap: 12px; }
 .flow-n { font-family: var(--font-display); font-weight: 300; font-size: 4rem; line-height: 1; letter-spacing: -0.04em; color: var(--color-rule-soft); }
 .flow-title { font-size: 1.625rem; letter-spacing: -0.02em; }

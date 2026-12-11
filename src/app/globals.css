@@ -147,13 +147,19 @@ html, body { overflow-x: clip; }
 .arch-large { min-height: 560px; padding: var(--space-2xl); }
 .arch-label { margin-top: auto; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-on-night-muted); }
 .track { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 10px 0; }
+/* A horse rides on an invisible runner as wide as the distance to run (the lane less the horse), so translateX(100%)
+   carries it to the line with transform alone. */
 .lane { position: relative; height: 20px; border-bottom: 1px solid var(--color-night-line); }
-.horse { position: absolute; left: 0; top: 0; width: 34px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; color: var(--color-ink); animation: run 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-.lane-1 .horse { background: var(--color-accent); }
-.lane-2 .horse { background: var(--color-on-night); animation-delay: 0.15s; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-.lane-3 .horse { background: var(--color-on-night-muted); animation-delay: 0.3s; animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
-.lane-4 .horse { background: #6b6a63; color: var(--color-on-night); animation-delay: 0.45s; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
-@keyframes run { 0% { left: 0; } 70%, 100% { left: calc(100% - 34px); } }
+.horse { position: absolute; left: 0; top: 0; width: calc(100% - 34px); height: 20px; animation: run 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.horse > span { width: 34px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; color: var(--color-ink); }
+.lane-1 .horse > span { background: var(--color-accent); }
+.lane-2 .horse { animation-delay: 0.15s; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+.lane-2 .horse > span { background: var(--color-on-night); }
+.lane-3 .horse { animation-delay: 0.3s; animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+.lane-3 .horse > span { background: var(--color-on-night-muted); }
+.lane-4 .horse { animation-delay: 0.45s; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+.lane-4 .horse > span { background: #6b6a63; color: var(--color-on-night); }
+@keyframes run { 0% { transform: none; } 70%, 100% { transform: translateX(100%); } }
 .finish { position: absolute; right: 46px; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(180deg, var(--color-on-night) 0 6px, var(--color-night) 6px 12px); }
 
 /* A project's system diagram, on charcoal: three columns joined by wires with a dot running along each */
@@ -170,11 +176,12 @@ html, body { overflow-x: clip; }
 .sys-compact .sys-node { padding: 10px 12px; }
 .sys-compact .sys-name { font-size: 0.9375rem; }
 .sys-compact .sys-tech { font-size: 0.6875rem; }
-.sys-wire { position: relative; flex: none; align-self: center; width: 56px; height: 2px; margin-top: 22px; background: repeating-linear-gradient(90deg, var(--color-night-edge) 0 6px, transparent 6px 12px); }
-.sys-compact .sys-wire { width: 28px; }
+.sys-wire { --run: 44px; position: relative; flex: none; align-self: center; width: 56px; height: 2px; margin-top: 22px; background: repeating-linear-gradient(90deg, var(--color-night-edge) 0 6px, transparent 6px 12px); }
+.sys-compact .sys-wire { --run: 16px; width: 28px; }
 .sys-wire::after { content: ""; position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 18px 4px rgb(255 90 31 / 0.45); animation: flow 2.4s linear infinite; }
 .sys-wire-2::after { animation-delay: 1.2s; }
-@keyframes flow { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+/* --run is the wire's width less the dot's, so the dot moves with transform alone. */
+@keyframes flow { 0% { transform: none; opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(var(--run)); opacity: 0; } }
 @container (max-width: 520px) {
   .sys-cols, .sys-col-wrap { flex-direction: column; }
   .sys-wire { width: 2px; height: 28px; margin: 10px auto; background: repeating-linear-gradient(180deg, var(--color-night-edge) 0 6px, transparent 6px 12px); }
